@@ -1,4 +1,4 @@
-import { Link, router } from 'expo-router';
+import { router } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -38,21 +38,19 @@ export default function HomeScreen() {
         </View>
       ))}
 
-      <Link href="/(tabs)/servicos" asChild>
-        <Pressable style={styles.linkBtn}>
-          <Text style={[styles.linkText, { color: colors.accent }]}>Ver todos os servicos</Text>
-        </Pressable>
-      </Link>
+      <Pressable style={styles.linkBtn} onPress={() => router.push('/(tabs)/servicos')}>
+        <Text style={[styles.linkText, { color: colors.accent }]}>Ver todos os servicos</Text>
+      </Pressable>
 
-      <Link href="/modal" asChild>
-        <Pressable style={[styles.contactCard, { backgroundColor: colors.accentMuted, borderColor: colors.border }]}>
-          <SymbolView name={{ ios: 'phone.fill', android: 'call', web: 'call' }} size={22} tintColor={colors.accent} />
-          <View style={{ flex: 1, marginLeft: 12 }}>
-            <Text style={[styles.contactTitle, { color: colors.text }]}>Fale conosco</Text>
-            <Text style={{ color: colors.textSecondary }}>{SHOP.phone}</Text>
-          </View>
-        </Pressable>
-      </Link>
+      <Pressable
+        style={[styles.contactCard, { backgroundColor: colors.accentMuted, borderColor: colors.border }]}
+        onPress={() => router.push('/modal')}>
+        <SymbolView name={{ ios: 'phone.fill', android: 'call', web: 'call' }} size={22} tintColor={colors.accent} />
+        <View style={{ flex: 1, marginLeft: 12 }}>
+          <Text style={[styles.contactTitle, { color: colors.text }]}>Fale conosco</Text>
+          <Text style={{ color: colors.textSecondary }}>{SHOP.phone}</Text>
+        </View>
+      </Pressable>
     </Screen>
   );
 }
