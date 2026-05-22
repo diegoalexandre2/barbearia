@@ -1,0 +1,73 @@
+export type Service = {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  durationMinutes: number;
+  icon: string;
+};
+
+export type Barber = {
+  id: string;
+  name: string;
+  specialty: string;
+};
+
+export const SHOP = {
+  name: 'Barbearia Estilo',
+  tagline: 'Corte, barba e atendimento premium',
+  address: 'Rua das Flores, 120 - Centro',
+  phone: '(11) 99999-0000',
+  hours: 'Seg-Sab: 9h as 20h',
+  rating: 4.9,
+  reviews: 128,
+};
+
+export const SERVICES: Service[] = [
+  { id: '1', name: 'Corte masculino', description: 'Corte na tesoura ou maquina, finalizacao com pomada.', price: 45, durationMinutes: 40, icon: 'scissors' },
+  { id: '2', name: 'Barba completa', description: 'Toalha quente, navalha e hidratacao.', price: 35, durationMinutes: 30, icon: 'mustache' },
+  { id: '3', name: 'Corte + barba', description: 'Combo completo com desconto.', price: 70, durationMinutes: 60, icon: 'star' },
+  { id: '4', name: 'Sobrancelha', description: 'Design e alinhamento.', price: 20, durationMinutes: 15, icon: 'eye' },
+  { id: '5', name: 'Pigmentacao', description: 'Cobertura de falhas no cabelo ou barba.', price: 55, durationMinutes: 45, icon: 'paintbrush' },
+];
+
+export const BARBERS: Barber[] = [
+  { id: '1', name: 'Carlos Silva', specialty: 'Degrade e navalha' },
+  { id: '2', name: 'Rafael Mendes', specialty: 'Cortes classicos' },
+  { id: '3', name: 'Joao Pedro', specialty: 'Barba e skincare' },
+];
+
+export const TIME_SLOTS = [
+  '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
+  '14:00', '14:30', '15:00', '15:30', '16:00', '16:30',
+  '17:00', '17:30', '18:00', '18:30', '19:00',
+];
+
+export function formatPrice(value: number) {
+  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+export function getNextDays(count = 14): Date[] {
+  const days: Date[] = [];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  for (let i = 0; i < count; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + i);
+    if (d.getDay() !== 0) days.push(d);
+  }
+  return days;
+}
+
+export function formatDateLabel(date: Date): string {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const target = new Date(date);
+  target.setHours(0, 0, 0, 0);
+  const diff = (target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24);
+  const weekday = date.toLocaleDateString('pt-BR', { weekday: 'short' });
+  const dayMonth = date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+  if (diff === 0) return `Hoje - ${dayMonth}`;
+  if (diff === 1) return `Amanha - ${dayMonth}`;
+  return `${weekday} - ${dayMonth}`;
+}

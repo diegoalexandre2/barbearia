@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "barbearia-app",
-    "slug": "barbearia-app",
+    "name": "Barbearia Estilo",
+    "slug": "barbearia-estilo",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -31,7 +31,7 @@
         {
           "image": "./assets/images/splash-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#121212"
         }
       ]
     ],
